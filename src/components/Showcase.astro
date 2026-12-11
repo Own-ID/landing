@@ -1,0 +1,17 @@
+---
+import MockWindow from "./MockWindow.astro"
+
+const { title } = Astro.props
+---
+
+<section class="showcase">
+	<div class="showcase-media reveal">
+		<MockWindow>
+			<slot name="mock" />
+		</MockWindow>
+	</div>
+	<div class="showcase-text reveal">
+		<h3>{title}</h3>
+		<slot />
+	</div>
+</section>

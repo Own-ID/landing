@@ -1,0 +1,167 @@
+---
+import Layout from "../layouts/Layout.astro"
+import { Image } from "astro:assets"
+import CodeBlock from "../components/CodeBlock.astro"
+import { languages, endpoints, issuer, defaultDomain } from "../data/integrations.js"
+
+// src/assets/images/icons/tech/<icon>.svg, referenced by the `icon` field in the data
+const icons = Object.fromEntries(
+	Object.entries(import.meta.glob("../assets/images/icons/tech/*.svg", { eager: true, import: "default" })).map(
+		([path, image]) => [path.split("/").pop().replace(".svg", ""), image],
+	),
+)
+
+const authorizeExample = `GET ${endpoints.authorize}
+  ?response_type=code
+  &client_id={{domain}}
+  &redirect_uri=https%3A%2F%2F{{domain}}%2Fcallback
+  &scope=openid%20email%20profile
+  &state=<random string>
+  &nonce=<random string>
+  &code_challenge=<code_challenge>
+  &code_challenge_method=S256`
+
+const tokenExample = `curl -X POST ${endpoints.token} \\
+  -d grant_type=authorization_code \\
+  -d code=<code from the redirect> \\
+  -d client_id={{domain}} \\
+  -d redirect_uri=https://{{domain}}/callback \\
+  -d code_verifier=<code_verifier>`
+
+const pkceExample = `// 1. a random secret, kept by your app (43-128 characters from A-Z a-z 0-9 - . _ ~)
+const bytes = crypto.getRandomValues(new Uint8Array(32))
+const code_verifier = btoa(String.fromCharCode(...bytes))
+  .replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "")
+
+// 2. its SHA-256 hash, base64url encoded, goes into the authorize request
+const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(code_verifier))
+const code_challenge = btoa(String.fromCharCode(...new Uint8Array(hash)))
+  .replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "")`
+
+const values = [
+	["Issuer", issuer],
+	["Discovery", endpoints.discovery],
+	["Authorization endpoint", endpoints.authorize],
+	["Token endpoint", endpoints.token],
+	["UserInfo endpoint", endpoints.userinfo],
+	["JWKS (signing keys)", endpoints.jwks],
+]
+---
+
+<Layout title="Get started — Own.ID">
+	<div class="mb-4">
+		<h1>Get started</h1>
+		<p>Add "Sign in with Own.ID" to your app. No account, no API key, no client registration.</p>
+	</div>
+
+	<article class="card card-body mb-4">
+		<p>Own.ID speaks standard OpenID Connect / OAuth 2.0 (authorization code flow). Three rules:</p>
+		<ul>
+			<li>Your <code>client_id</code> is simply <strong>your domain name</strong>.</li>
+			<li>Any <code>redirect_uri</code> on that same domain is allowed by default.</li>
+			<li><strong>PKCE is required</strong>. Since there is no client secret, PKCE is what protects the flow.</li>
+		</ul>
+	</article>
+
+	<label class="mb-4 w-100">
+		Your domain
+		<input id="domain" class="form-control" type="text" value={defaultDomain} autocomplete="off" spellcheck="false" aria-describedby="domain-help" />
+		<small id="domain-help">The snippets below update with it.</small>
+	</label>
+
+	<h2>1. Pick your language</h2>
+	<div class="choices">
+		{languages.map((lang) => (
+			<button type="button" class="btn-outline theme-secondary" data-lang={lang.id} data-target={`${lang.id}/${lang.libs[0].id}`}>
+				<Image src={icons[lang.icon]} alt="" />{lang.name}
+			</button>
+		))}
+		<button type="button" class="btn-outline theme-secondary" data-lang="generic" data-target="generic">
+			<Image src={icons.generic} alt="" />Generic
+		</button>
+	</div>
+
+	<div id="libs" hidden>
+		<h2>2. Pick your framework / library</h2>
+		{languages.map((lang) => (
+			<div class="choices" data-libs={lang.id} hidden>
+				{lang.libs.map((lib) => (
+					<button type="button" class="btn-outline theme-secondary" data-lib={`${lang.id}/${lib.id}`}>
+						<Image src={icons[lib.icon]} alt="" />{lib.name}
+					</button>
+				))}
+			</div>
+		))}
+	</div>
+
+	<p id="hint" hidden><em>Select a language to see how to configure it.</em></p>
+
+	{languages.flatMap((lang) => lang.libs.map((lib) => (
+		<section data-panel={`${lang.id}/${lib.id}`}>
+			<h2>Configure {lib.name}</h2>
+			<p>
+				Redirect URI: <code>https://<span class="domain">{defaultDomain}</span>{lib.redirect}</code>
+				· Issuer: <code>{issuer}</code>
+			</p>
+			{lib.install && <CodeBlock code={lib.install} lang={lib.installLang ?? "bash"} />}
+			<CodeBlock code={lib.code} lang={lib.lang} />
+			{lib.note && <p><small>{lib.note}</small></p>}
+			<p><small>Not what you use? Check the <a href="#generic">generic setup</a>.</small></p>
+		</section>
+	)))}
+
+	<section data-panel="generic">
+		<h2>Generic setup</h2>
+		<p>For any OpenID Connect or OAuth 2.0 client. Most libraries only need the issuer or the discovery URL and find the rest by themselves.</p>
+
+		<h3>Endpoints</h3>
+		<table class="table">
+			<tbody>
+				{values.map(([label, value]) => <tr><th scope="row">{label}</th><td><code>{value}</code></td></tr>)}
+			</tbody>
+		</table>
+
+		<h3>Client settings</h3>
+		<table class="table">
+			<tbody>
+				<tr><th scope="row"><code>client_id</code></th><td><code class="domain">{defaultDomain}</code> (your domain)</td></tr>
+				<tr><th scope="row"><code>client_secret</code></th><td>none: this is a public client, set the token endpoint auth method to <code>none</code></td></tr>
+				<tr><th scope="row"><code>redirect_uri</code></th><td>any URL on your domain, e.g. <code>https://<span class="domain">{defaultDomain}</span>/callback</code></td></tr>
+				<tr><th scope="row"><code>response_type</code></th><td><code>code</code></td></tr>
+				<tr><th scope="row"><code>grant_type</code></th><td><code>authorization_code</code></td></tr>
+				<tr><th scope="row"><code>scope</code></th><td><code>openid email profile</code></td></tr>
+				<tr><th scope="row"><code>code_challenge_method</code></th><td><code>S256</code> (PKCE, required)</td></tr>
+			</tbody>
+		</table>
+
+		<h3>What is PKCE?</h3>
+		<p>
+			PKCE (Proof Key for Code Exchange) lets an app without a client secret prove that the party exchanging the authorization
+			code is the same one that started the sign-in. If someone intercepts the code in the redirect, it is useless to them.
+		</p>
+		<ol>
+			<li>Generate a random <code>code_verifier</code> and keep it (in your session, or in memory for a browser app).</li>
+			<li>Send its hash, the <code>code_challenge</code>, with <code>code_challenge_method=S256</code> in the authorize request.</li>
+			<li>Send the original <code>code_verifier</code> in the token request. Own.ID checks that it matches the challenge.</li>
+		</ol>
+		<CodeBlock code={pkceExample} lang="javascript" />
+
+		<h3>1. Send the user to the authorize endpoint</h3>
+		<CodeBlock code={authorizeExample} />
+		<p>
+			Own.ID signs the user in, then redirects to your <code>redirect_uri</code> with <code>code</code> and your <code>state</code>.
+			Check that <code>state</code> is the one you sent.
+		</p>
+
+		<h3>2. Exchange the code for tokens</h3>
+		<CodeBlock code={tokenExample} lang="bash" />
+		<p>
+			The response contains an <code>access_token</code> and an <code>id_token</code> (a JWT, verify it with the keys from the JWKS endpoint
+			and check <code>nonce</code>). Call the UserInfo endpoint with <code>Authorization: Bearer &lt;access_token&gt;</code> for the profile.
+		</p>
+	</section>
+
+	<script>
+		import "../scripts/get-started.js"
+	</script>
+</Layout>

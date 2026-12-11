@@ -1,0 +1,39 @@
+---
+import { Image } from "astro:assets";
+import "../styles/bootstrap.scss"
+import "../styles/global.css"
+import logo from "../assets/images/logo.png";
+const { title = "Own.ID — Sign in once. Use everywhere." } = Astro.props
+---
+
+<!doctype html>
+<html lang={Astro.locals.lang ?? "en"} data-bs-theme="dark">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+	</head>
+	<body>
+		<header class="container site-header">
+			<div class="brand">
+				<Image src={logo} alt="Own.ID logo" class="logo-small" />
+				<a href="/"><strong>Own.ID</strong></a>
+				<span class="badge theme-primary">Free &amp; open</span>
+			</div>
+			<button id="theme-toggle" class="btn-outline theme-secondary" type="button"></button>
+		</header>
+
+		<main class="container">
+			<slot />
+		</main>
+
+		<footer class="container py-4">
+			<small>© 2026 Own.ID · <a href="/privacy-policy">Privacy Policy</a> · <a href="/terms-of-service">Terms of Service</a></small>
+		</footer>
+
+		<script>
+			import "../scripts/reveal.js"
+			import "../scripts/theme.js"
+		</script>
+	</body>
+</html>

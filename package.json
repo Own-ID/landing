@@ -1,0 +1,19 @@
+{
+	"name": "@own-id/landing",
+	"type": "module",
+	"private": true,
+	"version": "0.0.1",
+	"scripts": {
+		"dev": "astro dev",
+		"build": "astro build",
+		"preview": "astro preview",
+		"astro": "astro",
+		"cf-typegen": "wrangler types"
+	},
+	"dependencies": {
+		"astro": "^7",
+		"bootstrap": "^6.0.0-alpha.2",
+		"cobe": "^2",
+		"sass": "^1"
+	}
+}

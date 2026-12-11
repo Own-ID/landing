@@ -1,0 +1,184 @@
+<div class="mock-window">
+	<div class="mock-titlebar"><span></span><span></span><span></span></div>
+	<div class="mock-body">
+		<slot />
+	</div>
+</div>
+
+<style is:global>
+	.mock-window {
+		max-width: 420px;
+		margin: 0 auto;
+		background: var(--bg-body);
+		border: 1px solid var(--mock-border);
+		border-radius: 12px;
+		overflow: hidden;
+		box-shadow: var(--mock-shadow);
+	}
+
+	.mock-titlebar {
+		display: flex;
+		gap: 6px;
+		padding: 10px 14px;
+		background: var(--mock-fill);
+	}
+
+	.mock-titlebar span {
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		background: var(--mock-line);
+	}
+	.mock-body {
+		padding: 2rem 1.5rem;
+		text-align: center;
+	}
+
+	.mock-code {
+		display: block;
+		padding: 0.75rem 1rem;
+		border-radius: 8px;
+		font-size: 0.85rem;
+		margin-bottom: 0.3rem;
+		text-align: left;
+		overflow-x: auto;
+	}
+	.mock-endpoint {
+		white-space: nowrap;
+	}
+	.mock-endpoint .badge {
+		min-width: 3.5rem;
+		margin-right: 0.5rem;
+	}
+	.mock-check {
+		color: var(--primary-bg);
+		margin: 0.35rem 0;
+		font-size: 0.9rem;
+	}
+	.mock-permissions {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.5rem;
+		margin: 0 auto 1rem;
+		width: fit-content;
+		text-align: left;
+	}
+	.mock-permissions label {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: 0.9rem;
+	}
+	.mock-permission-icon {
+		width: 1rem;
+		height: 1rem;
+		color: var(--fg-3);
+		flex: none;
+	}
+	.mock-permissions input[type="checkbox"] {
+		accent-color: var(--primary-bg);
+	}
+	.mock-sitetitle {
+		font-weight: bold;
+		margin-bottom: 1.25rem;
+	}
+	.mock-ssobtn {
+		display: flex;
+		align-items: center;
+		gap: 0.7rem;
+		width: 100%;
+		padding: 0.6rem 1rem;
+		margin: 0.4rem 0;
+		border-radius: 8px;
+		border: 1px solid var(--mock-line);
+		background: var(--mock-fill);
+		color: light-dark(#555, #ccc);
+		font-size: 0.85rem;
+		text-align: left;
+	}
+	.mock-ssobtn.ownid {
+		border-color: var(--primary-bg);
+		background: var(--primary-tint);
+	}
+	.mock-icon {
+		flex: none;
+		width: 20px;
+		height: 20px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 0.7rem;
+	}
+	.mock-icon img,
+	.mock-icon svg {
+		width: 100%;
+		height: 100%;
+	}
+	.mock-icon.a {
+		color: light-dark(#000, #fff);
+	}
+	/* the OpenID logo is drawn for light backgrounds (black text); invert it on dark */
+	[data-bs-theme="dark"] .mock-icon.openid {
+		filter: invert(1) hue-rotate(180deg);
+	}
+	.mock-icon.o {
+		border-radius: 50%;
+		background: var(--primary-bg);
+		color: var(--primary-contrast);
+		font-weight: bold;
+	}
+	.mock-icon.openid {
+		width: auto;
+		height: 40px;
+		margin: 0 auto 1rem;
+	}
+	.mock-icon.github {
+		width: 40px;
+		height: 40px;
+		margin: 0 auto 1rem;
+		display: block;
+	}
+	.mock-langs {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.4rem;
+		margin-bottom: 1rem;
+	}
+	.mock-lang {
+		padding: 0.3rem 0.7rem;
+		border-radius: 999px;
+		border: 1px solid var(--mock-line);
+		color: var(--fg-3);
+		font-size: 0.8rem;
+	}
+	.mock-lang.is-active {
+		border-color: var(--primary-bg);
+		background: var(--primary-tint);
+		color: var(--fg-body);
+	}
+	.mock-user {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.6rem;
+		margin-top: 1rem;
+	}
+	.mock-user img {
+		width: 80px;
+		height: 80px;
+		border-radius: 50%;
+		object-fit: cover;
+	}
+	.mock-user span {
+		font-weight: bold;
+	}
+	.mock-alert {
+		color: #ff9800;
+	}
+	.mock-checklist {
+		display: inline-block;
+		text-align: left;
+	}
+</style>

@@ -1,0 +1,19 @@
+---
+// Syntax-highlighted code block, rendered at build time (no client JS). Light and dark colors are both emitted as CSS variables.
+// Each `{{domain}}` placeholder ends up in a span the page script keeps in sync with the domain input. It is swapped in
+// after highlighting, from a plain word, so the highlighter treats it like any other identifier or string content.
+import { Code } from "astro:components"
+import { defaultDomain } from "../data/integrations.js"
+const { code, lang = "plaintext" } = Astro.props
+
+const placeholder = "OWNIDDOMAIN"
+const transformers = [{ postprocess: (html) => html.replaceAll(placeholder, `<span class="domain">${defaultDomain}</span>`) }]
+---
+
+<Code
+	code={code.replaceAll("{{domain}}", placeholder)}
+	lang={lang}
+	themes={{ light: "github-light", dark: "github-dark" }}
+	defaultColor={false}
+	transformers={transformers}
+/>

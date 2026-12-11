@@ -1,0 +1,64 @@
+<div class="globe-wrap">
+	<canvas id="globe" width="600" height="600"></canvas>
+</div>
+
+<style>
+	.globe-wrap {
+		position: relative;
+		width: 100%;
+		max-width: 600px;
+		justify-self: center;
+	}
+	canvas {
+		width: 100%;
+		height: auto;
+		display: block;
+	}
+</style>
+
+<script>
+	import createGlobe from "cobe"
+
+	const root = document.documentElement
+	const canvas = document.getElementById("globe") as HTMLCanvasElement
+
+	// the primary color (#00BFA5) as 0-1 rgb, and the same mixed 70% with white for the light theme
+	const primary: [number, number, number] = [0, 0.749, 0.647]
+	const primaryLight: [number, number, number] = [0.7, 0.925, 0.894]
+
+	const globe = createGlobe(canvas, {
+		devicePixelRatio: 1,
+		width: 600,
+		height: 600,
+
+		phi: 0,
+		theta: 0.2,
+
+		dark: 1,
+		diffuse: 1.5,
+		mapSamples: 16000,
+		mapBrightness: 6,
+
+		baseColor: primary,
+		markerColor: [1, 1, 1],
+		glowColor: primary,
+	})
+
+	function updateTheme() {
+		const isLight = root.getAttribute("data-bs-theme") === "light"
+		globe.update({ dark: isLight ? 0 : 1, baseColor: isLight ? primaryLight : primary })
+	}
+
+	// follow the theme without coupling to whatever toggles it
+	new MutationObserver(updateTheme).observe(root, { attributes: true, attributeFilter: ["data-bs-theme"] })
+	updateTheme()
+
+	// Animate the globe
+	let phi = 0
+	function animate() {
+		phi += 0.005
+		globe.update({ phi })
+		requestAnimationFrame(animate)
+	}
+	animate()
+</script>

@@ -1,0 +1,318 @@
+:root {
+	--primary-glow-strong: color-mix(in srgb, var(--primary-bg) 20%, transparent);
+	--primary-glow-soft: color-mix(in srgb, var(--primary-bg) 15%, transparent);
+	--primary-tint: color-mix(in srgb, var(--primary-bg) 12%, transparent);
+	--mock-border: var(--border-color);
+	--mock-shadow: 0 8px 30px rgb(0 0 0 / 0.12);
+	--mock-line: color-mix(in srgb, var(--fg-body) 20%, transparent);
+	--mock-fill: color-mix(in srgb, var(--fg-body) 5%, transparent);
+}
+
+/* same low alpha reads as invisible against a near-black background, so boost it for dark mode */
+[data-bs-theme="dark"] {
+	--primary-glow-strong: color-mix(in srgb, var(--primary-bg) 35%, transparent);
+	--primary-glow-soft: color-mix(in srgb, var(--primary-bg) 25%, transparent);
+	--mock-border: var(--mock-line);
+	--mock-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px var(--primary-glow-soft);
+}
+
+body {
+	min-height: 100vh;
+	background-image:
+		radial-gradient(circle at 15% 10%, var(--primary-glow-strong), transparent 40%),
+		radial-gradient(circle at 85% 60%, var(--primary-glow-soft), transparent 45%);
+	background-attachment: fixed;
+}
+.site-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-block: 1rem;
+}
+.hero {
+	display: grid;
+	grid-template-columns: 1.1fr 1fr;
+	align-items: center;
+	gap: 2rem;
+	min-height: 60vh;
+}
+.hero-title {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+}
+.logo-small {
+	width: 28px;
+	height: 28px;
+}
+.logo-large {
+	width: 100%;
+	max-width: 100px;
+	height: auto;
+	flex: none;
+	transform: perspective(600px) rotateY(28deg) rotateX(18deg);
+	animation: logo-tilt-in 0.8s ease-out;
+}
+
+@keyframes logo-tilt-in {
+	from {
+		transform: perspective(600px) rotateY(0deg) rotateX(0deg);
+	}
+	to {
+		transform: perspective(600px) rotateY(28deg) rotateX(18deg);
+	}
+}
+
+.brand {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+.brand a {
+	text-decoration: none;
+	color: inherit;
+}
+.cta,
+.center {
+	text-align: center;
+}
+
+@media (max-width: 768px) {
+	.hero {
+		grid-template-columns: 1fr;
+		text-align: center;
+		min-height: auto;
+	}
+	.hero .globe-wrap {
+		order: -1;
+	}
+}
+
+.showcase {
+	display: flex;
+	align-items: center;
+	gap: 3rem;
+	margin: 4rem 0;
+	--reveal-dir: 1;
+}
+.showcase:nth-of-type(even) {
+	flex-direction: row-reverse;
+	--reveal-dir: -1;
+}
+.showcase-media,
+.showcase-text {
+	flex: 1 1 320px;
+}
+
+#comparison,
+#faq {
+	max-width: 760px;
+	margin: 4rem auto;
+	text-align: center;
+}
+#comparison table {
+	text-align: left;
+}
+#comparison th:nth-child(2),
+#comparison td:nth-child(2) {
+	color: var(--primary-fg);
+	font-weight: bold;
+}
+
+.reveal {
+	opacity: 0;
+	transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.showcase-media:not(.is-visible) {
+	transform: translateX(calc(-60px * var(--reveal-dir)));
+}
+.showcase-text:not(.is-visible) {
+	transform: translateX(calc(60px * var(--reveal-dir)));
+}
+.reveal.is-visible {
+	opacity: 1;
+	transform: translateX(0);
+}
+
+@media (max-width: 768px) {
+	.showcase {
+		flex-direction: column;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.reveal {
+		transition: opacity 0.3s ease;
+		transform: none !important;
+	}
+	.logo-large {
+		animation: none;
+	}
+}
+
+h2 {
+    text-align: center;
+}
+
+/* language / framework pickers: equal-size cards, logo on top, name below */
+.choices {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, 7rem);
+	gap: 0.75rem;
+	margin-bottom: 1rem;
+}
+.choices button {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.6rem;
+	width: 100%;
+	height: 7rem;
+	margin: 0;
+	padding: 0.25rem;
+	font-size: 0.9rem;
+	line-height: 1.2;
+	text-align: center;
+	overflow-wrap: anywhere;
+}
+/* light tile so dark logos (Next.js, Flask, ...) stay visible in dark mode */
+.choices img {
+	box-sizing: content-box;
+	width: 3rem;
+	height: 3rem;
+	padding: 0.4rem;
+	border-radius: 0.6rem;
+	background: #fff;
+}
+.code {
+	position: relative;
+	margin-bottom: 1rem;
+}
+.code pre {
+	margin: 0;
+	padding: 1rem;
+	border-radius: 0.5rem;
+	background: var(--bg-1);
+	overflow-x: auto;
+}
+#faq details {
+	text-align: left;
+	padding: 0.75rem 0;
+	border-bottom: 1px solid var(--border-color);
+}
+#faq summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+.copy {
+	position: absolute;
+	top: 0.5rem;
+	right: 0.5rem;
+	margin: 0;
+	padding: 0.2rem 0.6rem;
+	font-size: 0.8rem;
+}
+.domain {
+	color: var(--primary-fg);
+}
+/* highlighted code: pick the light or dark token color from the active theme */
+.astro-code span:not(.domain) {
+	color: var(--shiki-light);
+}
+[data-bs-theme="dark"] .astro-code span:not(.domain) {
+	color: var(--shiki-dark);
+}
+[data-panel] th {
+	white-space: nowrap;
+}
+/* account pages (sign-in, dashboard, profile, ...): one centered card */
+.auth-card {
+	max-width: 40rem;
+	margin: 2rem auto;
+}
+.auth-card header {
+	text-align: center;
+	font-size: 1.25rem;
+	margin-bottom: 1rem;
+}
+.auth-footer {
+	display: flex;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+.auth-card .provider {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.75rem;
+	width: 100%;
+	margin: 0 0 0.75rem;
+}
+.auth-card .provider img,
+.auth-card .provider svg {
+	width: 24px;
+	height: 24px;
+}
+.auth-card .provider[aria-disabled="true"] {
+	opacity: 0.5;
+	pointer-events: none;
+}
+.auth-card .spread {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+	flex-wrap: wrap;
+}
+.profile-avatar {
+	width: 64px;
+	height: 64px;
+	border-radius: 50%;
+	object-fit: cover;
+	flex-shrink: 0;
+}
+.profile-avatar-fallback {
+	display: grid;
+	place-items: center;
+	background: var(--primary-bg);
+	color: var(--primary-contrast);
+	font-size: 1.5rem;
+	font-weight: 600;
+}
+.claims > div {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.5rem 0;
+	border-bottom: 1px solid var(--border-color);
+}
+.claims dd {
+	margin: 0;
+	text-align: right;
+	word-break: break-word;
+}
+.claims dt {
+	color: var(--fg-3);
+}
+.profile-form {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.75rem 1rem;
+}
+.profile-form .wide {
+	grid-column: 1 / -1;
+}
+.profile-form label {
+	display: block;
+}
+.profile-form .btn-solid,
+.profile-form .btn-outline {
+	margin-top: 0.5rem;
+}
+.kv-table pre {
+	margin: 0;
+	white-space: pre-wrap;
+	word-break: break-all;
+}

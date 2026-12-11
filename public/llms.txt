@@ -1,0 +1,35 @@
+# Own.ID
+
+> Own.ID is a free, open-source identity provider (OpenID Connect compatible) that simplifies authentication for both users and developers while ensuring privacy and security. Tagline: "Sign in once. Use everywhere." Status: coming soon — the service is not live yet.
+
+## Features
+
+- Frictionless experience: users sign in with a well-known identity provider (Google, Microsoft, Apple) or a local Own.ID account.
+- Zero setup: add a script tag (`<script src="own.id/sdk.js"></script>`); no API keys, no registration, no constraints. Free for everyone.
+- Global sign-in: sign in once and reuse the same identity across all supported sites.
+- Works with your stack: official SDKs and examples for JavaScript, Python, Go, Java, PHP, Ruby and .NET, plus framework guides for React, Vue, Next.js, Django and Spring.
+- Privacy-oriented: each user decides which information (email, profile, phone, address) to share with each site.
+- OpenID Connect compatible: standard endpoints `/.well-known/openid-configuration`, `/authorize`, `/token`, `/userinfo`.
+- Threat detection: monitors sign-in patterns (new country, unrecognized device, suspicious activity) and requires re-authentication when needed.
+- Open source: MIT license; audit it, self-host it, or contribute.
+- Human or bot verification: an overall verification status combining several signals (e-mail, phone number, behavioral patterns, ...) to help prevent automated abuse.
+
+## Comparison with Auth0 / Okta / Clerk
+
+- Price: Own.ID is free with no usage limits; the others have free tiers with usage caps, then charge per active user.
+- Setup: Own.ID needs only a script tag and no account; the others require account creation, API keys and configuration.
+- Source: Own.ID is open source (MIT); the others are closed source.
+- Self-hosting: supported by Own.ID; not supported by the others.
+- Standard: all are OpenID Connect compliant.
+
+## FAQ
+
+- Is it really free? Yes. The core sign-in service has no accounts, credit cards, API keys or usage limits.
+- What's the catch? None for now. Own.ID is an independent, unfunded open-source project. Optional premium features (e.g. analytics or access control for websites) may come later, but core sign-in stays free.
+- Do you sell my data? No. Own.ID never sells or shares your data.
+
+## Links
+
+- [Website](https://own.id): landing page with the overview above
+- [Get started](https://own.id/get-started): coming soon
+- [Source code](https://github.com/own-id/own-id): MIT-licensed repository

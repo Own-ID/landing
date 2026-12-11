@@ -1,0 +1,257 @@
+---
+import Layout from "../layouts/Layout.astro"
+import Showcase from "../components/Showcase.astro"
+import SiteTitle from "../components/SiteTitle.astro"
+import Globe from "../components/Globe.astro"
+import { Image } from "astro:assets"
+import googleIcon from "../assets/images/icons/google.svg"
+import microsoftIcon from "../assets/images/icons/microsoft.svg"
+import appleIcon from "../assets/images/icons/apple.svg?raw"
+import githubIcon from "../assets/images/icons/github.svg?raw"
+import openidIcon from "../assets/images/icons/openid.svg"
+import janeDoe from "../assets/images/jane-doe.jpg"
+import logo from "../assets/images/logo.png"
+
+const sdkSnippet = `import { OwnID } from "@own-id/sdk";
+
+await OwnID.signIn();`
+
+const languages = ["JavaScript", "Python", "Go", "Java", "PHP", "Ruby", ".NET"]
+---
+
+<Layout>
+	<div class="hero">
+		<div>
+			
+			<div class="hero-title">
+				<Image src={logo} alt="Large Own.ID logo" class="logo-large" />
+				<h1>Sign in once.<br />Use everywhere.</h1>
+			</div>
+			<p>
+				Own.ID is a free identity provider whose mission is to simplify authentication for both users &amp; developers
+				while ensuring privacy and security.
+			</p>
+			<p class="hstack gap-2">
+				<button class="btn-solid theme-primary" disabled>Coming soon</button>
+				<button class="btn-solid theme-secondary" disabled>Coming soon</button>
+			</p>
+		</div>
+		<Globe />
+	</div>
+
+	<hr />
+
+	<div id="features">
+		<h2>Why Own.ID?</h2>
+
+		<Showcase title="😍 Frictionless experience">
+			<Fragment slot="mock">
+				<SiteTitle />
+				<p>Sign in with...</p>
+				<button class="mock-ssobtn">
+					<span class="mock-icon g"><Image src={googleIcon} alt="" /></span>
+					Google
+				</button>
+				<button class="mock-ssobtn">
+					<span class="mock-icon m"><Image src={microsoftIcon} alt="" /></span>
+					Microsoft
+				</button>
+				<button class="mock-ssobtn">
+					<span class="mock-icon a" set:html={appleIcon} />
+					Apple
+				</button>
+				<button class="mock-ssobtn ownid"><span class="mock-icon o">ID</span> Own.ID</button>
+			</Fragment>
+			<p>Sign in using a well-known identity provider or using a local Own.ID account.</p>
+		</Showcase>
+
+		<Showcase title="⚡ Zero setup">
+			<Fragment slot="mock">
+				<code class="mock-code">&lt;script src="own.id/sdk.js"&gt;&lt;/script&gt;</code>
+				<div class="mock-check">✅ No API keys</div>
+				<div class="mock-check">✅ No registration</div>
+				<div class="mock-check">✅ No constraints</div>
+			</Fragment>
+			<p>Get started instantly without any registration or API keys. It's a free service available to everyone.</p>
+		</Showcase>
+
+		<Showcase title="🌐 Global sign-in">
+			<Fragment slot="mock">
+				<SiteTitle />
+				<p>Signed in as...</p>
+				<div class="mock-user">
+					<Image src={janeDoe} width={160} height={160} alt="" />
+					<span>Jane Doe</span>
+				</div>
+			</Fragment>
+			<p>Sign in once and use your identity across all supported sites without repeated logins.</p>
+		</Showcase>
+
+		<Showcase title="🧩 Works with your stack">
+			<Fragment slot="mock">
+				<div class="mock-langs">
+					{languages.map((language, i) => <span class:list={["mock-lang", { "is-active": i === 0 }]}>{language}</span>)}
+				</div>
+				<code class="mock-code">{sdkSnippet}</code>
+			</Fragment>
+			<p>Official SDKs and examples for JavaScript, Python, Go, Java, PHP, Ruby, and .NET — plus framework guides for React, Vue, Next.js, Django, and Spring.</p>
+		</Showcase>
+
+		<Showcase title="🔒 Privacy-oriented">
+			<Fragment slot="mock">
+				<SiteTitle />
+				<div class="mock-permissions">
+					<label>
+						<input type="checkbox" checked disabled />
+						<svg class="mock-permission-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+							<rect x="3" y="5" width="18" height="14" rx="2" />
+							<path d="m3 7 9 6 9-6" />
+						</svg>
+						Email
+					</label>
+					<label>
+						<input type="checkbox" checked disabled />
+						<svg class="mock-permission-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+							<circle cx="12" cy="8" r="4" />
+							<path d="M5 21a7 7 0 0 1 14 0" />
+						</svg>
+						Profile
+					</label>
+					<label>
+						<input type="checkbox" disabled />
+						<svg class="mock-permission-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+							<path d="M5 3h4l2 5-3 2a16 16 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z" />
+						</svg>
+						Phone
+					</label>
+					<label>
+						<input type="checkbox" disabled />
+						<svg class="mock-permission-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+							<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
+							<circle cx="12" cy="10" r="2.5" />
+						</svg>
+						Address
+					</label>
+				</div>
+				<button class="btn-solid btn-styled theme-primary">Grant Permission</button>
+			</Fragment>
+			<p>Each user can decide what information they want to share with each site. Own.ID respects your privacy.</p>
+		</Showcase>
+
+		<Showcase title="🔗 OpenID compatible">
+			<Fragment slot="mock">
+				<Image src={openidIcon} alt="" class="mock-icon openid" />
+				<code class="mock-code mock-endpoint"><span class="badge badge-subtle theme-primary">GET</span> /.well-known/openid-configuration</code>
+				<code class="mock-code mock-endpoint"><span class="badge badge-subtle theme-primary">GET</span> /authorize</code>
+				<code class="mock-code mock-endpoint"><span class="badge badge-subtle theme-info">POST</span> /token</code>
+				<code class="mock-code mock-endpoint"><span class="badge badge-subtle theme-primary">GET</span> /userinfo</code>
+			</Fragment>
+			<p>Own.ID is fully compatible with the OpenID Connect standard, making it easy to integrate with existing systems.</p>
+		</Showcase>
+
+		<Showcase title="🛡️ Threat detection">
+			<Fragment slot="mock">
+				<p class="mock-warning">🌍 Sign-in from a new country?</p>
+				<p class="mock-warning">📱 Unrecognized device?</p>
+				<p class="mock-warning">⚠️ Suspicious activity?</p>
+				<hr />
+				<p class="mock-alert">Re-authentication required!</p>
+			</Fragment>
+			<p>Own.ID continuously monitors sign-in patterns and flags suspicious activity — new devices, locations, or unusual requests — prompting extra verification to keep accounts safe.</p>
+		</Showcase>
+
+		<Showcase title="🧑‍💻 Open source">
+			<Fragment slot="mock">
+				<span class="mock-icon github" set:html={githubIcon} />
+				<p><a href="https://github.com/own-id/own-id">github.com/own-id/own-id</a></p>
+			</Fragment>
+			<p>Own.ID's code is fully open source under the MIT license. Audit it, self-host it, or contribute — nothing is hidden.</p>
+		</Showcase>
+
+		<Showcase title="🧑🤖 Human or bot?">
+			<Fragment slot="mock">
+				<p>🧑🤖 Human or bot?</p>
+				<div class="mock-checklist">
+					&nbsp;&nbsp; ✅ E-Mail <br />
+					+ ⛔ Phone number <br />
+					+ ✅ Behavioral patterns <br />
+					+ ...
+				</div>
+				<hr />
+				<p>= 🚦Overall verification status</p>
+			</Fragment>
+			<p>
+				In today's digital landscape, distinguishing between human users and automated AI bots is increasingly challenging.
+				Own.ID provides a comprehensive verification status based on multiple factors,
+				helping to enhance security and prevent automated abuse.
+			</p>
+		</Showcase>
+	</div>
+
+	<hr />
+
+	<div id="comparison">
+		<h2>How Own.ID compares</h2>
+		<table class="table">
+			<thead>
+				<tr>
+					<th scope="col"></th>
+					<th scope="col">Own.ID</th>
+					<th scope="col">Auth0 / Okta / Clerk</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th scope="row">Price</th>
+					<td>Free, no usage limits</td>
+					<td>Free tier with usage caps, then paid per active user</td>
+				</tr>
+				<tr>
+					<th scope="row">Setup</th>
+					<td>Drop in a script tag — no account needed</td>
+					<td>Requires account creation, API keys, and configuration</td>
+				</tr>
+				<tr>
+					<th scope="row">Source</th>
+					<td>Open source (MIT license)</td>
+					<td>Closed source</td>
+				</tr>
+				<tr>
+					<th scope="row">Self-hosting</th>
+					<td>Supported</td>
+					<td>Not supported</td>
+				</tr>
+				<tr>
+					<th scope="row">Standard</th>
+					<td>OpenID Connect compliant</td>
+					<td>OpenID Connect compliant</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<hr />
+
+	<div id="faq">
+		<h2>Frequently asked questions</h2>
+		<details>
+			<summary>Is it really free?</summary>
+			<p>Yes. The core sign-in service has no accounts, credit cards, or API keys to set up, and no usage limits.</p>
+		</details>
+		<details>
+			<summary>What's the catch?</summary>
+			<p>None for now. Own.ID is currently an independent, unfunded open-source project. Optional premium features — like analytics or access control for websites — may be introduced later, but core sign-in stays free.</p>
+		</details>
+		<details>
+			<summary>Do you sell my data?</summary>
+			<p>No. Own.ID never sells or shares your data.</p>
+		</details>
+	</div>
+
+	<hr />
+
+	<div class="cta">
+		<h2>Ready to simplify sign-in?</h2>
+		<button class="btn-solid theme-primary" disabled>Coming soon</button>
+	</div>
+</Layout>

@@ -1,0 +1,18 @@
+@use "bootstrap/scss/bootstrap" with (
+	$colors: (
+		"brand": #00bfa5,
+	),
+	$theme-colors: (
+		"primary": (
+			"base": var(--brand-500),
+			"fg": light-dark(var(--brand-600), var(--brand-400)),
+			"fg-emphasis": light-dark(var(--brand-800), var(--brand-200)),
+			"bg": var(--brand-500),
+			"bg-subtle": light-dark(var(--brand-100), var(--brand-900)),
+			"bg-muted": light-dark(var(--brand-200), var(--brand-800)),
+			"border": light-dark(var(--brand-300), var(--brand-600)),
+			"focus-ring": light-dark(color-mix(in oklch, var(--brand-500) 50%, var(--bg-body)), color-mix(in oklch, var(--brand-500) 75%, var(--bg-body))),
+			"contrast": var(--white),
+		),
+	)
+);
