@@ -1,21 +1,26 @@
 {
-	"name": "@own-id/landing",
-	"type": "module",
-	"private": true,
-	"version": "0.0.1",
-	"scripts": {
-		"dev": "astro dev",
-		"build": "astro build",
-		"preview": "astro preview",
-		"astro": "astro"
-	},
-	"dependencies": {
-		"astro": "^7",
-		"bootstrap": "^6.0.0-alpha.2",
-		"cobe": "^2",
-		"sass": "^1"
-	},
-	"allowScripts": {
-		"@parcel/watcher@2.6.0": true
-	}
+    "name": "@own-id/landing",
+    "version": "0.0.1",
+    "description": "Own.ID landing page",
+    "license": "MIT",
+    "packageManager": "pnpm@12",
+    "engines": {
+        "node": ">=24"
+    },
+    "scripts": {
+        "dev": "astro dev",
+        "build": "astro build",
+        "preview": "astro preview",
+        "astro": "astro"
+    },
+    "dependencies": {
+        "bootstrap": "^6.0.0-alpha.2",
+        "cobe": "^2"
+    },
+    "devDependencies": {
+        "astro": "^7"
+    },
+    "allowScripts": {
+        "@parcel/watcher@2.6.0": true
+    }
 }
