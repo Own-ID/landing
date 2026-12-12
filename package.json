@@ -18,7 +18,8 @@
         "cobe": "^2"
     },
     "devDependencies": {
-        "astro": "^7"
+        "astro": "^7",
+        "sass": "^1"
     },
     "allowScripts": {
         "@parcel/watcher@2.6.0": true
