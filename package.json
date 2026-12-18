@@ -3,6 +3,7 @@
     "version": "0.0.1",
     "description": "Own.ID landing page",
     "license": "MIT",
+    "type": "module",
     "packageManager": "pnpm@12.29.0",
     "engines": {
         "node": ">=24"
@@ -11,7 +12,8 @@
         "dev": "astro dev",
         "build": "astro build",
         "preview": "astro preview",
-        "astro": "astro"
+        "astro": "astro",
+        "deploy": "cf deploy"
     },
     "dependencies": {
         "bootstrap": "^6.0.0-alpha.2",
@@ -19,6 +21,7 @@
     },
     "devDependencies": {
         "astro": "^7",
+        "cf": "^1.1.0",
         "sass": "^1",
         "wrangler": "^4.173.1"
     },
